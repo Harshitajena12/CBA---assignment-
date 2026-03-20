@@ -1,16 +1,76 @@
-# React + Vite
+# RevPlay - Music Streaming Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+RevPlay is a comprehensive music streaming platform designed for both listeners and artists. It features a modern UI, real-time playback, and robust artist tools for content management.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### For Listeners
+- **Music Discovery**: Explore genres, albums, and tracks.
+- **Library Management**: Like songs, follow artists, and save albums/playlists.
+- **Custom Playlists**: Create, edit, and organize your own private playlists with a built-in search for any track in the database.
+- **Personalized Experience**: Dedicated "Private Playlists" and "Genre Mixes" in your library.
 
-## React Compiler
+### For Artists
+- **Artist Dashboard**: Comprehensive tools to manage your profile and content.
+- **Release Management**: Upload singles or albums (MP3/FLAC supported).
+- **Auto-Watermarking**: Automatic RevPlay logo embedding on all uploaded playlist covers.
+- **Profile Customization**: Update bio, profile picture, and backdrop banners.
+- **Pinned Tracks**: Feature up to 5 top tracks in a "Popular" section on your profile.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend**: React.js, Vite, Lucide-React, Vanilla CSS.
+- **Backend**: FastAPI (Python), MongoDB (Motor), Pillow (Image processing), Mutagen (Metadata extraction).
+- **Database**: MongoDB.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Installation
+
+### Prerequisites
+- Node.js (v16+)
+- Python (v3.9+)
+- MongoDB (Running locally or on Atlas)
+
+### Backend Setup
+1. Navigate to the `backend` folder:
+   ```bash
+   cd backend
+   ```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   # On Windows:
+   .\venv\Scripts\activate
+   # On Unix:
+   source venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install fastapi uvicorn motor pydantic pillow mutagen python-multipart
+   ```
+4. Create a `.env` file with your MongoDB connection string and JWT secret.
+5. Start the server:
+   ```bash
+   uvicorn main:app --reload
+   ```
+
+### Frontend Setup
+1. Navigate to the `frontend` folder:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Folder Structure
+- `/frontend`: React application source code.
+- `/backend`: FastAPI server and database logic.
+- `/backend/uploads`: **(Excluded from Git)** Stores user-uploaded media (audio, covers, avatars).
+
+## License
+MIT
